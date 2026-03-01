@@ -1,0 +1,17 @@
+{
+  "name": "Sehmat Experience",
+  "settings": {
+    "api_key": {
+      "label": "API Key",
+      "info": "Your Sehmat API key (from dashboard.sehmat.io)"
+    },
+    "experience_id": {
+      "label": "Experience ID",
+      "info": "The experience slug, e.g. acme-quiz-v2"
+    },
+    "min_height": {
+      "label": "Minimum Height",
+      "info": "The experience will auto-resize once loaded"
+    }
+  }
+}

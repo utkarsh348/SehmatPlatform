@@ -1,0 +1,9 @@
+{
+    "name": "@sehmat/edge-middleware",
+    "version": "0.1.0",
+    "type": "module",
+    "main": "src/middleware.ts",
+    "scripts": {
+        "build": "tsc -p tsconfig.json"
+    }
+}

@@ -1,0 +1,95 @@
+{% comment %}
+  Sehmat Experience Block
+  Renders the Sehmat loader script tag with merchant-configured settings.
+  This block appears in the Shopify Theme Editor as a draggable element.
+{% endcomment %}
+
+{% if block.settings.experience_id != blank and block.settings.api_key != blank %}
+  <div
+    id="sehmat-{{ block.id }}"
+    style="min-height: {{ block.settings.min_height }}px;"
+    {{ block.shopify_attributes }}
+  >
+    {% comment %} Loader script with all configuration as data attributes {% endcomment %}
+    <script
+      src="https://cdn.sehmat.io/loader.js"
+      data-key="{{ block.settings.api_key }}"
+      data-id="{{ block.settings.experience_id }}"
+      data-position="replace:#sehmat-{{ block.id }}"
+      defer
+    ></script>
+  </div>
+{% elsif request.design_mode %}
+  {% comment %} Show placeholder in Theme Editor when not configured {% endcomment %}
+  <div
+    style="
+      min-height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px dashed #ccc;
+      border-radius: 8px;
+      background: #f9f9f9;
+      color: #666;
+      font-family: -apple-system, sans-serif;
+      padding: 24px;
+      text-align: center;
+    "
+    {{ block.shopify_attributes }}
+  >
+    <div>
+      <p style="font-size: 16px; font-weight: 600; margin: 0 0 8px;">Sehmat Experience</p>
+      <p style="font-size: 13px; margin: 0;">
+        {% if block.settings.api_key == blank %}
+          Enter your API key in the block settings →
+        {% else %}
+          Enter an Experience ID in the block settings →
+        {% endif %}
+      </p>
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Sehmat Experience",
+  "target": "section",
+  "enabled_on": {
+    "templates": ["*"],
+    "groups": ["*"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Sehmat Configuration"
+    },
+    {
+      "type": "text",
+      "id": "api_key",
+      "label": "API Key",
+      "info": "Your Sehmat API key (from dashboard.sehmat.io)"
+    },
+    {
+      "type": "text",
+      "id": "experience_id",
+      "label": "Experience ID",
+      "info": "The experience slug, e.g. 'acme-quiz-v2'"
+    },
+    {
+      "type": "header",
+      "content": "Display Settings"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "Minimum Height",
+      "min": 100,
+      "max": 1000,
+      "step": 50,
+      "default": 400,
+      "unit": "px",
+      "info": "The experience will auto-resize once loaded"
+    }
+  ]
+}
+{% endschema %}

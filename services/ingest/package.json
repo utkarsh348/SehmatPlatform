@@ -1,0 +1,32 @@
+{
+  "name": "@sehmat/ingest",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "dev": "tsx watch src/server.ts",
+    "dev:local": "tsx src/dev-server.ts",
+    "dev:worker": "tsx watch src/worker.ts"
+  },
+  "dependencies": {
+    "@clickhouse/client": "^1.0.0",
+    "@fastify/cors": "^9.0.0",
+    "@fastify/static": "^7.0.0",
+    "@sehmat/bridge": "workspace:*",
+    "fastify": "^4.28.0",
+    "geoip-lite": "^1.4.0",
+    "ioredis": "^5.4.0",
+    "ioredis-mock": "^8.13.1",
+    "ua-parser-js": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/geoip-lite": "^1.4.0",
+    "@types/node": "^20.0.0",
+    "@types/ua-parser-js": "^0.7.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+    "name": "@sehmat/loader",
+    "version": "0.1.0",
+    "type": "module",
+    "main": "dist/sehmat-loader.js",
+    "scripts": {
+        "build": "node build.mjs",
+        "test": "vitest run"
+    },
+    "dependencies": {
+        "@sehmat/bridge": "workspace:*"
+    }
+}

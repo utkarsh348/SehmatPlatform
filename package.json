@@ -1,0 +1,15 @@
+{
+  "name": "sehmat-platform",
+  "private": true,
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "dev:ingest": "docker compose up -d",
+    "dev:local": "pnpm --filter @sehmat/ingest dev:local"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "esbuild": "^0.21.0",
+    "vitest": "^1.6.0"
+  }
+}

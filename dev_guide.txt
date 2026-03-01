@@ -1,0 +1,54 @@
+Sehmat Project Developer Guide
+This guide defines the standards for developing, 
+deploying, and tracking interactive experiences 
+within the Sehmat ecosystem.1. Directory & Code 
+OrganizationThe project follows a monorepo structure 
+to keep the infrastructure and the experiences 
+in sync.
+/packages/loader: The Embed SDK (The Script Tag logic).
+/packages/bridge: Shared types and PostMessage logic between Loader and Experience
+./packages/exp-sdk: The library used by game developers to fire events
+./registry: A version-controlled storage for production-ready game bundles.
+2. The Experience SDK Contract 
+(Usage)Every game/quiz must include the @sehmat/exp-sdk. 
+Developers must use the following patterns:
+import Sehmat from '@sehmat/exp-sdk';
+
+// 1. Initialize with specific config
+Sehmat.init();
+
+// 2. Track behavioral events
+Sehmat.track('interaction', { 
+  step: 'intro_screen', 
+  action: 'clicked_start' 
+});
+
+// 3. Track conversion/completion
+Sehmat.track('conversion', { 
+  outcome: 'high_score', 
+  value: 850 
+});
+3. Hosting & Deployment StrategyService Phase Workflow:
+Develop: Build the game in a standalone environment using 
+the exp-sdk.Build: Generate a single-file bundle (HTML/JS)
+ or a folder of assets.Register: Deploy to the Sehmat
+  Registry via:sehmat-cli 
+  deploy --id="customer-slug-game-v1" --src="./dist"Link: 
+  The bundle is served at 
+  https://cdn.sehmat.io/bundles/{id}/index.html
+  .4. Analytics Data FlowTo ensure zero data loss, 
+  the pipeline is as follows:
+  Client Side: fetch to /v1/ingest with keepalive: true.
+  Server Side: Node.js/Go API Gateway validating the 
+  exp_id and customer_key.
+  Ingestion: API pushes the raw event into a Redis Stream 
+  or RabbitMQ.
+  Processing: A worker consumes the queue, 
+  enriches the data (GeoIP, UserAgent), and writes to a
+   time-series database (Clickhouse or PostgreSQL).
+   5. Security Protocols
+   CORS: The Ingestion API only accepts requests from 
+   registered Customer Domains and *.sehmat.io.
+   Sanitization: All postMessage data is parsed and 
+   validated against the ITelemetryEvent interface 
+   before being sent to the API.

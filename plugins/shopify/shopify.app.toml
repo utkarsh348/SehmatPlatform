@@ -1,0 +1,14 @@
+name = "Sehmat Interactive Experiences"
+client_id = "YOUR_CLIENT_ID"
+
+[access_scopes]
+scopes = "read_themes"
+
+[auth]
+redirect_urls = [
+  "https://app.sehmat.io/auth/callback",
+  "http://localhost:3000/auth/callback"
+]
+
+[webhooks]
+api_version = "2024-10"

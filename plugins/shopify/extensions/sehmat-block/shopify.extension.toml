@@ -1,0 +1,6 @@
+api_version = "2024-10"
+
+name = "Sehmat Experience Block"
+type = "theme"
+handle = "sehmat-experience-block"
+description = "Embed interactive Sehmat experiences (games, quizzes, simulations) on your storefront."

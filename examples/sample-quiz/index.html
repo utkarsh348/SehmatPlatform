@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sample Quiz</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #fafbff;
+        }
+
+        h2 {
+            color: #1a1a2e;
+            margin-bottom: 16px;
+        }
+
+        #start {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        #start:hover {
+            transform: scale(1.05);
+        }
+
+        #start:active {
+            transform: scale(0.97);
+        }
+
+        #result {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        #result.show {
+            display: block;
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        #log {
+            margin-top: 12px;
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Quick Quiz</h2>
+    <button id="start">Start Quiz</button>
+    <div id="result"></div>
+    <div id="log"></div>
+    <script type="module" src="./main.js"></script>
+</body>
+
+</html>

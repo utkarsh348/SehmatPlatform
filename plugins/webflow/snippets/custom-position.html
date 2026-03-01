@@ -1,0 +1,25 @@
+<!--
+  Sehmat Experience — Custom Position for Webflow
+  
+  Place the experience relative to any element on your Webflow page
+  using a CSS selector.
+  
+  Options:
+    data-position="after:#hero"       — inject AFTER the element with id="hero"
+    data-position="before:.pricing"   — inject BEFORE elements with class="pricing"
+    data-position="replace:#quiz-area" — REPLACE the element with id="quiz-area"
+  
+  Setup:
+  1. Give the target element an ID in Webflow Designer (e.g., "hero-section")
+  2. Go to Page Settings → Custom Code → Before </body> tag
+  3. Paste this snippet with the correct selector
+  4. Publish
+-->
+
+<script
+  src="https://cdn.sehmat.io/loader.js"
+  data-key="YOUR_API_KEY"
+  data-id="YOUR_EXPERIENCE_ID"
+  data-position="after:#hero-section"
+  defer>
+</script>

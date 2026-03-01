@@ -1,0 +1,23 @@
+<!--
+  Sehmat Experience — Inline Embed for Webflow
+  
+  Setup:
+  1. In Webflow Designer, drag an "Embed" element where you want the experience
+  2. Double-click the Embed element to edit code
+  3. Paste this snippet
+  4. Replace YOUR_API_KEY with your Sehmat API key
+  5. Replace YOUR_EXPERIENCE_ID with the experience slug (e.g., "acme-quiz-v2")
+  6. Publish your Webflow site
+-->
+
+<!-- Sehmat Experience Container -->
+<div id="sehmat-experience" style="min-height: 400px;"></div>
+
+<!-- Sehmat Loader (loads the experience into the container above) -->
+<script
+  src="https://cdn.sehmat.io/loader.js"
+  data-key="YOUR_API_KEY"
+  data-id="YOUR_EXPERIENCE_ID"
+  data-position="replace:#sehmat-experience"
+  defer>
+</script>

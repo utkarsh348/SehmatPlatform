@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Sehmat Embed Test</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    #hero {
+      background: #f0f4ff;
+      padding: 40px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      color: #1a1a2e;
+    }
+
+    .status {
+      margin-top: 20px;
+      padding: 12px;
+      background: #e8f5e9;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Customer Landing Page</h1>
+  <div id="hero">Hero section content here</div>
+
+  <div class="status">
+    <strong>Test Instructions:</strong><br>
+    • The iframe should appear below the hero section<br>
+    • Open DevTools console to see handshake messages<br>
+    • Click "Start Quiz" in the iframe to fire events<br>
+    • Change <code>data-cdn</code> to a broken URL to test Ghost Mode (iframe should disappear after 3s)
+  </div>
+
+  <!-- Sehmat Loader: auto-places an iframe after #hero -->
+  <script src="/packages/loader/dist/sehmat-loader.js" data-api="http://localhost:3100" data-customer="test-customer"
+    data-key="test-key" data-cdn="/examples" data-id="sample-quiz" data-position="after:#hero">
+    </script>
+</body>
+
+</html>
