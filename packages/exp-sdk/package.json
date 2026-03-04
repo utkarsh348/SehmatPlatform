@@ -1,6 +1,7 @@
 {
     "name": "@sehmat/exp-sdk",
     "version": "0.1.0",
+    "description": "Developer SDK for building Sehmat experiences (games, quizzes, simulations)",
     "type": "module",
     "main": "dist/index.js",
     "types": "dist/index.d.ts",
