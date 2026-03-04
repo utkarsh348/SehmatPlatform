@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS sehmat_events (
   exp_id            String,                          -- Which experience
   customer_id       String,                          -- Which customer
   session_id        String,                          -- Unique per-visitor session
+  user_id           String,                          -- MANDATORY: Persistent cross-session visitor ID
   event_category    LowCardinality(String),          -- IMPRESSION | INTERACTION | CONVERSION | SYSTEM
   event_action      String,                          -- Free-form: ad_click, level_complete, etc.
   payload           String,                          -- JSON string — queryable via JSONExtract

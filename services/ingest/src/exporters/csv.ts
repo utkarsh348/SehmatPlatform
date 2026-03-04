@@ -19,7 +19,7 @@ export async function exportCSV(
 ): Promise<string> {
   const query = `
     SELECT
-      event_id, exp_id, customer_id, session_id,
+      event_id, exp_id, customer_id, session_id, user_id,
       event_category, event_action, payload,
       timestamp, country_code, device_type, browser, os
     FROM sehmat_events

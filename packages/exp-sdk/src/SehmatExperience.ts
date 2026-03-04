@@ -4,6 +4,7 @@ import {
     CanonicalAction,
 } from '@sehmat/bridge';
 import { ActiveTimeTracker, ProgressTracker } from './auto-track.js';
+import { getUserId } from './user-id.js';
 
 // Developer-facing SDK for building experiences.
 // Usage:
@@ -17,6 +18,7 @@ class SehmatExperience {
     private config: ISehmatConfig | null = null;
     private heartbeatTimer: ReturnType<typeof setInterval> | null = null;
     private sessionId: string;
+    private userId: string;
     private initialized = false;
     private timeTracker: ActiveTimeTracker | null = null;
     private progressTracker = new ProgressTracker();
@@ -26,6 +28,7 @@ class SehmatExperience {
         this.sessionId = typeof crypto !== 'undefined' && crypto.randomUUID
             ? crypto.randomUUID()
             : Math.random().toString(36).slice(2) + Date.now().toString(36);
+        this.userId = getUserId();
     }
 
     // Must be called first. Fires SEHMAT_INIT, waits for SEHMAT_CONFIG, starts heartbeat + auto-tracking.
@@ -111,6 +114,7 @@ class SehmatExperience {
         const event: ITelemetryEvent = {
             exp_id: this.config!.exp_id,
             session_id: this.sessionId,
+            user_id: this.userId,
             event_category: category as EventCategory,
             event_action: action,
             payload,
