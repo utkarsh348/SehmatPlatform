@@ -5,6 +5,7 @@ export interface EnrichedEvent {
   exp_id: string;
   customer_id: string;
   session_id: string;
+  user_id: string;
   event_category: string;
   event_action: string;
   payload: Record<string, unknown>;

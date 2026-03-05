@@ -5,6 +5,7 @@ import type { ITelemetryEvent } from '@sehmat/bridge';
 const baseEvent: ITelemetryEvent = {
     exp_id: 'test',
     session_id: 's1',
+    user_id: 'u1',
     event_category: 'INTERACTION',
     event_action: 'click',
     payload: {},

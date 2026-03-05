@@ -73,6 +73,7 @@ export interface ShareEventPayload {
 export interface ITelemetryEvent {
     exp_id: string;                         // Which experience: "acme-quiz-v2"
     session_id: string;                     // Unique per-visitor session
+    user_id: string;                        // MANDATORY: Persistent cross-session visitor ID
     event_category: EventCategory;          // Funnel stage: IMPRESSION | INTERACTION | CONVERSION | SYSTEM
     event_action: string;                   // Free-form: "ad_click", "level_complete", anything
     payload: Record<string, unknown>;       // Arbitrary extra data: { score: 85, ad_id: "x" }

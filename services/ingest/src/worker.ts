@@ -15,6 +15,7 @@ interface WorkerRow extends Record<string, unknown> {
     exp_id: string;
     customer_id: string;
     session_id: string;
+    user_id: string;
     event_category: string;
     event_action: string;
     payload: string | Record<string, unknown>;
@@ -110,6 +111,7 @@ async function processBatch(): Promise<number> {
                 exp_id: row.exp_id as string,
                 customer_id: row.customer_id as string,
                 session_id: row.session_id as string,
+                user_id: row.user_id as string,
                 event_category: row.event_category as string,
                 event_action: row.event_action as string,
                 payload: typeof row.payload === 'string' ? JSON.parse(row.payload) : (row.payload as Record<string, unknown>),
