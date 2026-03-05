@@ -8,7 +8,7 @@ services:
     environment:
       - PORT=3100
       - REDIS_URL=redis://redis:6379
-      - CLICKHOUSE_URL=http://clickhouse:8123
+      - CLICKHOUSE_URL=http://default:clickhouse@clickhouse:8123
       - API_KEYS=test-key
       - CORS_ORIGINS=*
     depends_on: [redis, clickhouse]
@@ -20,7 +20,7 @@ services:
     command: ["node", "dist/worker.js"]
     environment:
       - REDIS_URL=redis://redis:6379
-      - CLICKHOUSE_URL=http://clickhouse:8123
+      - CLICKHOUSE_URL=http://default:clickhouse@clickhouse:8123
     depends_on: [redis, clickhouse]
 
   redis:
@@ -31,6 +31,8 @@ services:
   clickhouse:
     image: clickhouse/clickhouse-server:24-alpine
     ports: ["8123:8123", "9000:9000"]
+    environment:
+      - CLICKHOUSE_PASSWORD=clickhouse
     volumes:
       - clickhouse_data:/var/lib/clickhouse
       - ./services/ingest/sql:/docker-entrypoint-initdb.d
@@ -45,6 +47,25 @@ services:
     volumes:
       - metabase_data:/metabase-data
     depends_on: [clickhouse]
+
+  static:
+    image: nginx:alpine
+    ports: ["8080:80"]
+    volumes:
+      - .:/usr/share/nginx/html:ro
+
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    environment:
+      INGEST_API_URL: http://ingest-api:3100
+      CLICKHOUSE_URL: http://default:clickhouse@clickhouse:8123
+    depends_on:
+      ingest-api: { condition: service_started }
+      ingest-worker: { condition: service_started }
+      redis: { condition: service_started }
+      clickhouse: { condition: service_started }
 
 volumes:
   redis_data:

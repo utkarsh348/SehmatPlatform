@@ -44,6 +44,8 @@ export function validateEvent(event: Record<string, unknown>): ValidationResult 
         errors.push('Missing or invalid exp_id');
     if (!event.session_id || typeof event.session_id !== 'string')
         errors.push('Missing or invalid session_id');
+    if (!event.user_id || typeof event.user_id !== 'string')
+        errors.push('Missing or invalid user_id');
     if (!event.event_category || !VALID_CATEGORIES.has(event.event_category as string))
         errors.push(`Invalid category: ${event.event_category}. Must be one of: ${[...VALID_CATEGORIES].join(', ')}`);
     if (!event.event_action || typeof event.event_action !== 'string')

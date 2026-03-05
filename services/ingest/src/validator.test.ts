@@ -16,14 +16,14 @@ describe('validateBatch', () => {
     });
 
     it('rejects batch exceeding MAX_BATCH_SIZE', () => {
-        const big = Array(51).fill({ exp_id: 'x', session_id: 's', event_category: 'SYSTEM', event_action: 'session_start', timestamp: 1 });
+        const big = Array(51).fill({ exp_id: 'x', session_id: 's', user_id: 'u1', event_category: 'SYSTEM', event_action: 'session_start', timestamp: 1 });
         const r = validateBatch(big);
         expect(r.valid).toBe(false);
         expect(r.errors[0]).toMatch(/Max 50/);
     });
 
     it('accepts valid batch structure', () => {
-        const r = validateBatch([{ exp_id: 'x', session_id: 's', event_category: 'SYSTEM', event_action: 'session_start', timestamp: 1 }]);
+        const r = validateBatch([{ exp_id: 'x', session_id: 's', user_id: 'u1', event_category: 'SYSTEM', event_action: 'session_start', timestamp: 1 }]);
         expect(r.valid).toBe(true);
     });
 });
@@ -32,6 +32,7 @@ describe('validateEvent', () => {
     const baseEvent = {
         exp_id: 'test',
         session_id: 's1',
+        user_id: 'u1',
         event_category: 'CONVERSION',
         event_action: 'cta_click',
         payload: {},
@@ -42,6 +43,12 @@ describe('validateEvent', () => {
         const r = validateEvent({ ...baseEvent, exp_id: undefined });
         expect(r.valid).toBe(false);
         expect(r.errors.some(e => e.includes('exp_id'))).toBe(true);
+    });
+
+    it('rejects missing user_id', () => {
+        const r = validateEvent({ ...baseEvent, user_id: undefined });
+        expect(r.valid).toBe(false);
+        expect(r.errors.some(e => e.includes('user_id'))).toBe(true);
     });
 
     it('rejects invalid category', () => {
@@ -79,6 +86,7 @@ describe('validateEvent', () => {
         const r = validateEvent({
             exp_id: 'x',
             session_id: 's',
+            user_id: 'u1',
             event_category: 'SYSTEM',
             event_action: CanonicalAction.SESSION_START,
             payload: {},
@@ -93,6 +101,7 @@ describe('validateEvent', () => {
         const r = validateEvent({
             exp_id: 'x',
             session_id: 's',
+            user_id: 'u1',
             event_category: 'SYSTEM',
             event_action: CanonicalAction.TIME_SPENT,
             payload: { total_ms: 1000, active_ms: 500 },
