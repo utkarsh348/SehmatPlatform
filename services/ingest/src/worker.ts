@@ -80,10 +80,12 @@ async function processBatch(): Promise<number> {
                 exp_id: event.exp_id || '',
                 customer_id: event.customer_id || '',
                 session_id: event.session_id || '',
+                user_id: event.user_id || '',
                 event_category: event.event_category || 'INTERACTION',
                 event_action: event.event_action || '',
                 payload: JSON.stringify(event.payload || {}),
-                timestamp: event.timestamp ? new Date(event.timestamp).toISOString() : new Date().toISOString(),
+                // DateTime64(3) accepts Unix ms as integer
+                timestamp: event.timestamp ? Number(event.timestamp) : Date.now(),
                 perf_timing_ms: event.perf_timing || 0,
                 visibility_state: event.visibility_state || 'visible',
                 country_code: geo?.country || '',

@@ -35,4 +35,4 @@ CREATE TABLE IF NOT EXISTS sehmat_events (
 ) ENGINE = MergeTree()
 PARTITION BY toYYYYMM(timestamp)                     -- Monthly partitions for fast time queries
 ORDER BY (customer_id, exp_id, timestamp)            -- Optimized for "events for this experience"
-TTL timestamp + INTERVAL 13 MONTH;                   -- Auto-delete after 13 months
+TTL toDateTime(timestamp) + INTERVAL 13 MONTH;       -- Auto-delete after 13 months (DateTime for TTL)

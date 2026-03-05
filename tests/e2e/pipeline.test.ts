@@ -73,10 +73,10 @@ describe.skipIf(skipE2E)('Pipeline E2E (API -> Redis -> Worker -> ClickHouse)', 
     const rows = await result.json();
     await client.close();
 
-    const e2eRow = (rows as { event_action: string; cnt: number }[]).find(
+    const e2eRow = (rows as { event_action: string; cnt: number | string }[]).find(
       (row) => row.event_action === 'e2e_test_action'
     );
     expect(e2eRow).toBeDefined();
-    expect(e2eRow!.cnt).toBeGreaterThanOrEqual(1);
+    expect(Number(e2eRow!.cnt)).toBeGreaterThanOrEqual(1);
   }, 30000);
 });

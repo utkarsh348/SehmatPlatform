@@ -4,6 +4,8 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
 COPY packages packages
 COPY services services
 COPY middleware middleware
+# Use hoisted node_modules so runtime can resolve ingest deps (fastify, ioredis, etc.)
+RUN echo "shamefully-hoist=true" >> .npmrc
 RUN npm install -g pnpm && pnpm install --frozen-lockfile
 RUN pnpm --filter @sehmat/ingest build
 
