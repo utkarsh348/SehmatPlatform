@@ -1,6 +1,11 @@
 import { EventCategory, CanonicalAction } from '@sehmat/bridge';
 
-// Tracks active time (only counts time when tab is visible)
+/**
+ * Tracks active time (only counts time when tab is visible).
+ * Used internally for time_spent auto-tracking.
+ *
+ * @internal
+ */
 export class ActiveTimeTracker {
     private totalStart: number;
     private activeStart: number;
@@ -38,7 +43,12 @@ export class ActiveTimeTracker {
     }
 }
 
-// Tracks which screen the user is on and whether they converted
+/**
+ * Tracks which screen the user is on and whether they converted.
+ * Used internally for dropoff_stage auto-tracking.
+ *
+ * @internal
+ */
 export class ProgressTracker {
     private _currentScreen = 'unknown';
     private _progressPct = 0;
