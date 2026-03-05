@@ -92,16 +92,16 @@ docker compose up -d
 curl -X POST http://localhost:3100/v1/ingest \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer test-key" \
-  -d '[{"exp_id":"sample-quiz","session_id":"test","event_category":"INTERACTION","event_action":"clicked_start","payload":"{}","timestamp":1740000000000}]'
+  -d '[{"exp_id":"sample-quiz","session_id":"test","user_id":"test-user","event_category":"INTERACTION","event_action":"clicked_start","payload":{},"timestamp":1740000000000}]'
 ```
 **Check:** Returns `{"accepted":1}`
 
-### Step 4: Verify ClickHouse
+### Step 4: Verify ClickHouse (including user_id)
 ```bash
 docker compose exec clickhouse clickhouse-client \
-  --query "SELECT event_category, event_action FROM sehmat_events"
+  --query "SELECT event_category, event_action, session_id, user_id FROM sehmat_events"
 ```
-**Check:** Shows `INTERACTION clicked_start`
+**Check:** Shows `INTERACTION clicked_start` and `user_id` column populated
 
 ### Step 5: Browser Test
 Open `examples/test-embed.html` in a browser.

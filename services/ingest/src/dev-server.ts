@@ -40,6 +40,7 @@ interface StoredEvent {
     exp_id: string;
     customer_id: string;
     session_id: string;
+    user_id: string;
     event_category: string;
     event_action: string;
     payload: string;
@@ -131,6 +132,7 @@ app.post('/v1/ingest', async (request, reply) => {
             exp_id: (event.exp_id as string) || '',
             customer_id: customer.customer_id,
             session_id: (event.session_id as string) || '',
+            user_id: (event.user_id as string) || '',
             event_category: (event.event_category as string) || 'INTERACTION',
             event_action: (event.event_action as string) || '',
             payload: JSON.stringify(event.payload || {}),
@@ -165,8 +167,8 @@ app.get('/v1/events', async (request, reply) => {
 
     return reply.send({
         total: filtered.length,
-        events: filtered.map(({ id, event_category, event_action, exp_id, session_id, payload, timestamp }) => ({
-            id, event_category, event_action, exp_id, session_id, payload, timestamp,
+        events: filtered.map(({ id, event_category, event_action, exp_id, session_id, user_id, payload, timestamp }) => ({
+            id, event_category, event_action, exp_id, session_id, user_id, payload, timestamp,
         })),
     });
 });
